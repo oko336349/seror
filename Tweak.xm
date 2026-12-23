@@ -124,6 +124,8 @@ static volatile BOOL gForceZegoOnly = NO;   // يمنع Agora من الانضم�
 #endif
 #define DS_NTG_LINKED (DS_HAS_NTGCALLS ? YES : NO)
 #include "ntg_core.hpp"   // محرك NTgCalls (C++ خالص): مخزن 10ms + VAD + RTMP + جسر المحادثة الصوتية — الاختبارات في engine-test/
+// v4.20.1: إعلان مسبق (كان الاستدعاء في سطر ~6501 قبل التعريف، فيفشل المترجم بـ undeclared identifier)
+static double DSAsioRoundTripMs(void);
 static volatile BOOL gPingOn = NO;            // PING على الشاشة (شارة صغيرة عائمة)
 static volatile NSInteger gPingTarget = 0;    // 0 = Cloudflare 1.1.1.1 ، 1 = Google 8.8.8.8 ، 2 = آخر سيرفر TCP اتصلت به اللعبة
 static volatile uint32_t gPingGameIP = 0;     // آخر عنوان IPv4 عام اتصلت به اللعبة بـ TCP (شبكة big-endian)
@@ -6476,7 +6478,6 @@ static NSString *DSScanAndApply(id engine) {
     return r;
 }
 
-static double DSAsioRoundTripMs(void);   // تعريف مسبق: تُستدعى قبل تعريفها أدناه
 static void DSAutoTuneRun(void (^done)(NSString *report)) {
     if (gAutoTuneRunning) return;
     gAutoTuneRunning = 1;
