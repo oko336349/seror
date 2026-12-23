@@ -6476,6 +6476,7 @@ static NSString *DSScanAndApply(id engine) {
     return r;
 }
 
+static double DSAsioRoundTripMs(void);   // تعريف مسبق: تُستدعى قبل تعريفها أدناه
 static void DSAutoTuneRun(void (^done)(NSString *report)) {
     if (gAutoTuneRunning) return;
     gAutoTuneRunning = 1;
