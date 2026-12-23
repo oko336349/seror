@@ -1,0 +1,9 @@
+Package: com.aflatoon.suite
+Name: AflatoonSuite
+Version: @VERSION@
+Architecture: iphoneos-arm64
+Description: Aflatoon Suite for Dopamine (rootless): voice latency/speed tools, keyboard tools, network monitor. Settings appear in the Settings app. By Aflatoon.
+Maintainer: Aflatoon
+Author: Aflatoon
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader
