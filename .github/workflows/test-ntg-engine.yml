@@ -1,0 +1,20 @@
+name: Test NTgCalls engine
+
+# يبني ويشغّل اختبارات محرك ntg/ntg_core.hpp على لينكس (مكتبة NTgCalls محاكاة + الجسر الحقيقي --dry-run)
+on:
+  push:
+    paths: ["ntg/**", "engine-test/**", "tools/tg_bridge.py", ".github/workflows/test-ntg-engine.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run engine tests
+        run: sh engine-test/run_ntg_test.sh
+      - name: ThreadSanitizer
+        run: |
+          cd engine-test
+          g++ -std=c++17 -O1 -g -fsanitize=thread -DDS_HAS_NTGCALLS=1 -I../libs/include ntg_test.cpp mock_ntgcalls.cpp -o ntg_test_tsan -pthread
+          ./ntg_test_tsan
